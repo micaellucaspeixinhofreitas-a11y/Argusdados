@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@theme {
+  --color-*: initial;
+  --color-bg: #0a0b0a; --color-panel: #111311; --color-raise: #191c18; --color-hover: #20241f; --color-line: #252a24; --color-edge: #3a4138;
+  --color-ink: #e6eae2; --color-mid: #a3aba0; --color-dim: #828b7f; --color-lime: #a9c75d; --color-moss: #1b2313; --color-warn: #dcab4e; --color-bad: #e87f6b; --color-transparent: transparent;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif; --font-head: "Archivo Variable", "IBM Plex Sans", sans-serif;
+  --radius-*: initial; --radius-sm: 3px; --radius-md: 4px; --radius-full: 999px;
+}
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: dark; background: var(--color-bg); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  button, a, summary, [role="tab"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 1px; }
+  ::selection { background: #47562a; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-edge) transparent; }
+  dialog { margin: auto; color: inherit; } dialog::backdrop { background: rgb(0 0 0 / .65); }
+}
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid var(--color-edge); border-radius: 3px; background: var(--color-raise); font-weight: 500; font-size: 13px; white-space: nowrap; transition: background .12s, border-color .12s; }
+  .btn:hover:not(:disabled) { background: var(--color-hover); border-color: #505a4c; }
+  .btn-main { background: var(--color-lime); border-color: var(--color-lime); color: #12170a; font-weight: 600; } .btn-main:hover:not(:disabled) { background: #bbd870; border-color: #bbd870; }
+  .btn-bad { color: var(--color-bad); } .btn-ghost { background: transparent; border-color: transparent; color: var(--color-mid); } .btn-ghost:hover:not(:disabled) { color: var(--color-ink); border-color: transparent; }
+  .icon { width: 34px; padding: 0; } .on { color: var(--color-lime); }
+  .field { width: 100%; min-height: 36px; padding: 7px 10px; border: 1px solid var(--color-edge); border-radius: 3px; background: var(--color-bg); color: var(--color-ink); } .field::placeholder { color: var(--color-dim); } .field:focus { outline: none; border-color: var(--color-lime); }
+  .panel { border: 1px solid var(--color-line); background: var(--color-panel); border-radius: 4px; }
+  .tab { min-height: 38px; padding: 0 2px; border-bottom: 2px solid transparent; color: var(--color-mid); white-space: nowrap; } .tab:hover { color: var(--color-ink); } .tab[aria-selected="true"], .tab[aria-current] { color: var(--color-ink); border-color: var(--color-lime); }
+  .th { text-align: left; font-weight: 500; color: var(--color-mid); font-size: 12.5px; padding: 8px 12px; white-space: nowrap; } .td { padding: 8px 12px; border-top: 1px solid var(--color-line); vertical-align: top; }
+  .skel { background: var(--color-raise); border-radius: 3px; animation: sk 1.3s ease-in-out infinite alternate; }
+  .tip { position: relative; } .tip:hover::after, .tip:focus-visible::after { content: attr(aria-label); position: absolute; z-index: 60; top: calc(100% + 5px); right: 0; padding: 4px 8px; font-size: 12px; font-weight: 400; color: var(--color-ink); background: var(--color-hover); border: 1px solid var(--color-edge); border-radius: 3px; white-space: nowrap; pointer-events: none; }
+}
+@keyframes sk { from { opacity: .5 } to { opacity: 1 } }
+@keyframes sweep { to { transform: rotate(360deg) } }
+@media (hover: none) { .tip:hover::after { display: none } }
+@media (max-width: 767px) { .btn { min-height: 40px } .icon { width: 40px } .field { min-height: 44px; font-size: 16px } .tab { min-height: 44px } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
